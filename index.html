@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="https://companieslogo.com/img/orig/LTIM.NS-dea59dc6.png?t=1720244492" type="image/x-icon" />
+</head>
+
+<body>
+    <header>
+        <h1>Resource Management Dashboard</h1>
+        <div class="logo-container">
+            <img src="images.png" alt="Logo" class="logo">
+        </div>
+    </header>
+
+    <main>
+        <!-- PI Tabs navigation -->
+        <div class="pi-tabs-container">
+            <ul id="pi-tabs" class="pi-tabs">
+                <li><button class="pi-tab active" data-pi="1">PI-1</button></li>
+                <li><button class="pi-tab" data-pi="2">PI-2</button></li>
+                <li><button class="pi-tab" data-pi="3">PI-3</button></li>
+                <li><button class="pi-tab" data-pi="4">PI-4</button></li>
+                <li><button class="pi-tab" data-pi="5">PI-5</button></li>
+                <li><button id="add-pi-tab" class="add-tab"><i class="fas fa-plus"></i></button></li>
+            </ul>
+        </div>
+
+        <!-- Sub-tabs for each PI -->
+        <div class="sub-tabs-container">
+            <ul id="sub-tabs" class="sub-tabs">
+                <li><button class="sub-tab active" data-tab="holiday">Holiday List</button></li>
+                <li><button class="sub-tab" data-tab="iteration">Iteration</button></li>
+                <li><button class="sub-tab" data-tab="leave">Leave Entry</button></li>
+            </ul>
+        </div>
+
+        <!-- Content panels for each sub-tab -->
+        <div class="panels-container">
+            <!-- Holiday List Panel -->
+            <div id="holiday-panel" class="panel active">
+                <div class="panel-header">
+                    <h2>Holiday List Form</h2>
+                    <p>Current PI: <span id="current-pi">1</span></p>
+                </div>
+
+                <form id="holiday-form" class="form">
+                    <div class="form-group">
+                        <label for="holiday-location">Location:</label>
+                        <select id="holiday-location" required>
+                            <option value="">Select Location</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Poland">Poland</option>
+                            <option value="Denmark">Denmark</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="it1-holiday">IT-1:</label>
+                            <input type="number" id="it1-holiday" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it2-holiday">IT-2:</label>
+                            <input type="number" id="it2-holiday" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it3-holiday">IT-3:</label>
+                            <input type="number" id="it3-holiday" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it4-holiday">IT-4:</label>
+                            <input type="number" id="it4-holiday" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it5-holiday">IT-5:</label>
+                            <input type="number" id="it5-holiday" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it6-holiday">IT-6:</label>
+                            <input type="number" id="it6-holiday" min="0" value="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <button type="button" id="update-holiday-btn" class="btn btn-secondary" disabled>Update</button>
+                    </div>
+                </form>
+
+                <div class="table-container">
+                    <h3>Holiday List</h3>
+                    <div class="table-actions">
+                        <button id="export-holiday-btn" class="btn btn-export">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                    <table id="holiday-table">
+                        <thead>
+                            <tr>
+                                <th>IT</th>
+                                <th>Location</th>
+                                <th>IT-1</th>
+                                <th>IT-2</th>
+                                <th>IT-3</th>
+                                <th>IT-4</th>
+                                <th>IT-5</th>
+                                <th>IT-6</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="holiday-table-body">
+                            <!-- Holiday data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Iteration Panel -->
+            <div id="iteration-panel" class="panel">
+                <div class="panel-header">
+                    <h2>Iteration Form</h2>
+                    <p>Current PI: <span id="current-pi-iteration">1</span></p>
+                </div>
+
+                <form id="iteration-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="it1-days">IT-1 Days:</label>
+                            <input type="text" id="it1-days" step="any" value="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it2-days">IT-2 Days:</label>
+                            <input type="text" id="it2-days" step="any" value="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it3-days">IT-3 Days:</label>
+                            <input type="text" id="it3-days" step="any" value="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it4-days">IT-4 Days:</label>
+                            <input type="text" id="it4-days" step="any" value="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it5-days">IT-5 Days:</label>
+                            <input type="text" id="it5-days" step="any" value="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it6-days">IT-6 Days:</label>
+                            <input type="text" id="it6-days" step="any" value="10" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <button type="button" id="update-iteration-btn" class="btn btn-secondary"
+                            disabled>Update</button>
+                    </div>
+                </form>
+
+                <div class="table-container">
+                    <h3>Iteration Days</h3>
+                    <div class="table-actions">
+                        <button id="export-iteration-btn" class="btn btn-export">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                    <table id="iteration-table">
+                        <thead>
+                            <tr>
+                                <th>PI</th>
+                                <th>IT-1</th>
+                                <th>IT-2</th>
+                                <th>IT-3</th>
+                                <th>IT-4</th>
+                                <th>IT-5</th>
+                                <th>IT-6</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="iteration-table-body">
+                            <!-- Iteration data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Leave Entry Panel -->
+            <div id="leave-panel" class="panel">
+                <div class="panel-header">
+                    <h2>Leave Entry Form</h2>
+                    <p>Current PI: <span id="current-pi-leave">1</span></p>
+                </div>
+
+                <form id="leave-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resource-name">Resource Name:</label>
+                            <input type="text" id="resource-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resource-team">Team:</label>
+                            <select id="resource-team" required>
+                                <option value="">Select Team</option>
+                                <option value="Vikings">Vikings</option>
+                                <option value="Vigilanties">Vigilanties</option>
+                                <option value="IT-Compliance">IT-Compliance</option>
+                                <option value="Titans">Titans</option>
+                                <option value="Transformers">Transformers</option>
+                                <option value="Ad-Astra">Ad-Astra</option>
+                                <option value="Conquerors">Conquerors</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="resource-location">Location:</label>
+                            <select id="resource-location" required>
+                                <option value="">Select Location</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Pune">Pune</option>
+                                <option value="Poland">Poland</option>
+                                <option value="Denmark">Denmark</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="capacity">Capacity (%):</label>
+                            <input type="number" id="capacity" min="0" max="100" value="100" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="it1-leave">IT-1 Leave:</label>
+                            <input type="number" id="it1-leave" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it2-leave">IT-2 Leave:</label>
+                            <input type="number" id="it2-leave" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it3-leave">IT-3 Leave:</label>
+                            <input type="number" id="it3-leave" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it4-leave">IT-4 Leave:</label>
+                            <input type="number" id="it4-leave" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it5-leave">IT-5 Leave:</label>
+                            <input type="number" id="it5-leave" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="it6-leave">IT-6 Leave:</label>
+                            <input type="number" id="it6-leave" min="0" value="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <button type="button" id="update-leave-btn" class="btn btn-secondary" disabled>Update</button>
+                    </div>
+                </form>
+                <div id="entered-leaves-container" class="entered-leaves-container">
+                    <!-- Dynamically populated entered leaves will appear here -->
+                </div>
+
+                <div class="table-container">
+                    <div class="table-actions">
+                        <button id="export-leave-btn" class="btn btn-export">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                    <h3>Resource Availability</h3>
+                    <div class="filter-search-container">
+                        <div class="filter-group">
+                            <label for="resource-search">Search:</label>
+                            <input type="text" id="resource-search" placeholder="Search by resource name...">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="location-filter">Location:</label>
+                            <select id="location-filter">
+                                <option value="all">All Locations</option>
+                                <!-- Options populated dynamically -->
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="team-filter">Team:</label>
+                            <select id="team-filter">
+                                <option value="all">All Teams</option>
+                                <!-- Options populated dynamically -->
+                            </select>
+                        </div>
+
+                        <button id="reset-filters-btn" onclick="resetFilters()">Reset Filters</button>
+                    </div>
+                    <div class="resource-table-container">
+                    <table id="leave-table">
+                        <thead>
+                            <tr>
+                                <th>Resource</th>
+                                <th>Team</th>
+                                <th>Location</th>
+                                <th>Capacity</th>
+                                <th>IT-1<br>(Hours)</th>
+                                <th>IT-2<br>(Hours)</th>
+                                <th>IT-3<br>(Hours)</th>
+                                <th>IT-4<br>(Hours)</th>
+                                <th>IT-5<br>(Hours)</th>
+                                <th>IT-6<br>(Hours)</th>
+                                <th>Total<br>(Hours)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leave-table-body">
+                            <!-- Leave data will be inserted here -->
+                        </tbody>
+                        <tfoot>
+                            <tr id="totals-row">
+                                <td colspan="4" class="text-right"><strong>Total:</strong></td>
+                                <td id="total-it1">0</td>
+                                <td id="total-it2">0</td>
+                                <td id="total-it3">0</td>
+                                <td id="total-it4">0</td>
+                                <td id="total-it5">0</td>
+                                <td id="total-it6">0</td>
+                                <td id="grand-total">0</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    </div>
+                    <div id="no-results-message" style="display: none;">
+                        <p>No results found matching the current filters.</p>
+                    </div>
+                    <div class="table-actions">
+                        <button id="add-resource-btn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Resource
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Ltimindtree | Privileged and Confidential 2025</p>
+    </footer>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Export Data</h2>
+            <div class="export-options">
+                <button id="export-csv" class="btn btn-export">CSV</button>
+                <button id="export-excel" class="btn btn-export">Excel</button>
+                <button id="export-pdf" class="btn btn-export">PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/holiday.js"></script>
+    <script src="js/iteration.js"></script>
+    <script src="js/leave.js"></script>
+</body>
+
+</html>
