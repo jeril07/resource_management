@@ -214,82 +214,6 @@ function exportData(format) {
     // Close the modal
     document.getElementById('export-modal').style.display = 'none';
 }
-
-// Export data to Excel
-// function exportToExcel(data, filename, panelType) {
-//     if (!data || (Array.isArray(data) && data.length === 0)) {
-//         alert('No data to export');
-//         return;
-//     }
-
-//     // Check if XLSX library is loaded
-//     if (!window.XLSX) {
-//         alert('Excel export library is still loading. Please try again in a moment.');
-//         return;
-//     }
-
-//     // Prepare workbook and worksheet
-//     const wb = XLSX.utils.book_new();
-//     let ws;
-
-//     // Handle different data structures based on panel type
-//     if (panelType === 'holiday-panel') {
-//         // For holidays, create a worksheet without the ID column
-//         const cleanedData = data.map(item => {
-//             const { id, pi, ...rest } = item;
-//             return {
-//                 Location: rest.location,
-//                 'IT-1': rest.it1,
-//                 'IT-2': rest.it2,
-//                 'IT-3': rest.it3,
-//                 'IT-4': rest.it4,
-//                 'IT-5': rest.it5,
-//                 'IT-6': rest.it6
-//             };
-//         });
-//         ws = XLSX.utils.json_to_sheet(cleanedData);
-//     } else if (panelType === 'iteration-panel') {
-//         // For iterations, convert to array format
-//         const iterationData = [{
-//             'IT-1': data.it1 || 0,
-//             'IT-2': data.it2 || 0,
-//             'IT-3': data.it3 || 0,
-//             'IT-4': data.it4 || 0,
-//             'IT-5': data.it5 || 0,
-//             'IT-6': data.it6 || 0
-//         }];
-//         ws = XLSX.utils.json_to_sheet(iterationData);
-//     } else if (panelType === 'leave-panel') {
-//         // For leaves, create a worksheet without the ID and PI column
-//         const cleanedData = data.map(item => {
-//             const { id, pi, ...rest } = item;
-//             return {
-//                 'Resource Name': rest.resourceName,
-//                 'Team': rest.team,
-//                 'Location': rest.location,
-//                 'Capacity (%)': rest.capacity,
-//                 'IT-1 Hours': rest.it1Hours || 0,
-//                 'IT-2 Hours': rest.it2Hours || 0,
-//                 'IT-3 Hours': rest.it3Hours || 0,
-//                 'IT-4 Hours': rest.it4Hours || 0,
-//                 'IT-5 Hours': rest.it5Hours || 0,
-//                 'IT-6 Hours': rest.it6Hours || 0,
-//                 'Total Hours': rest.totalHours || 0
-//             };
-//         });
-//         ws = XLSX.utils.json_to_sheet(cleanedData);
-//     } else {
-//         // Fallback for unexpected panel type
-//         ws = XLSX.utils.json_to_sheet(Array.isArray(data) ? data : [data]);
-//     }
-
-//     // Add worksheet to workbook
-//     XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
-
-//     // Generate Excel file
-//     XLSX.writeFile(wb, `${filename}.xlsx`);
-// }
-// Export data to Excel with enhanced formatting and totals
 function exportToExcel(data, filename, panelType) {
     if (!data || (Array.isArray(data) && data.length === 0)) {
         alert('No data to export');
@@ -581,115 +505,6 @@ function exportToCSV(data, filename, panelType) {
     document.body.removeChild(link);
 }
 
-// Export data to PDF
-// function exportToPDF(data, filename, panelType) {
-//     if (!data || (Array.isArray(data) && data.length === 0)) {
-//         alert('No data to export');
-//         return;
-//     }
-
-//     // Check if jsPDF library is loaded
-//     if (!window.jspdf || !window.jspdf.jsPDF) {
-//         alert('PDF export library is still loading. Please try again in a moment.');
-//         return;
-//     }
-
-//     // Create PDF document
-//     const { jsPDF } = window.jspdf;
-//     const doc = new jsPDF({
-//         orientation: 'landscape',
-//         unit: 'mm',
-//         format: 'a4'
-//     });
-
-//     // Add title
-//     doc.setFontSize(16);
-//     doc.text(`${filename}`, 14, 15);
-//     doc.setFontSize(12);
-//     doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 14, 22);
-
-//     // Prepare table data
-//     let columns = [];
-//     let rows = [];
-
-//     if (panelType === 'holiday-panel') {
-//         columns = [
-//             { header: 'Location', dataKey: 'location' },
-//             { header: 'IT-1', dataKey: 'it1' },
-//             { header: 'IT-2', dataKey: 'it2' },
-//             { header: 'IT-3', dataKey: 'it3' },
-//             { header: 'IT-4', dataKey: 'it4' },
-//             { header: 'IT-5', dataKey: 'it5' },
-//             { header: 'IT-6', dataKey: 'it6' }
-//         ];
-        
-//         rows = data.map(item => {
-//             const { id, pi, ...rest } = item;
-//             return rest;
-//         });
-//     } else if (panelType === 'iteration-panel') {
-//         columns = [
-//             { header: 'IT-1', dataKey: 'it1' },
-//             { header: 'IT-2', dataKey: 'it2' },
-//             { header: 'IT-3', dataKey: 'it3' },
-//             { header: 'IT-4', dataKey: 'it4' },
-//             { header: 'IT-5', dataKey: 'it5' },
-//             { header: 'IT-6', dataKey: 'it6' }
-//         ];
-        
-//         rows = [{
-//             it1: data.it1 || 0,
-//             it2: data.it2 || 0,
-//             it3: data.it3 || 0,
-//             it4: data.it4 || 0,
-//             it5: data.it5 || 0,
-//             it6: data.it6 || 0
-//         }];
-//     } else if (panelType === 'leave-panel') {
-//         columns = [
-//             { header: 'Resource Name', dataKey: 'resourceName' },
-//             { header: 'Team', dataKey: 'team' },
-//             { header: 'Location', dataKey: 'location' },
-//             { header: 'Capacity (%)', dataKey: 'capacity' },
-//             { header: 'IT-1 Hours', dataKey: 'it1Hours' },
-//             { header: 'IT-2 Hours', dataKey: 'it2Hours' },
-//             { header: 'IT-3 Hours', dataKey: 'it3Hours' },
-//             { header: 'IT-4 Hours', dataKey: 'it4Hours' },
-//             { header: 'IT-5 Hours', dataKey: 'it5Hours' },
-//             { header: 'IT-6 Hours', dataKey: 'it6Hours' },
-//             { header: 'Total Hours', dataKey: 'totalHours' }
-//         ];
-        
-//         rows = data.map(item => {
-//             const { id, pi, ...rest } = item;
-//             // Ensure all numeric fields have a value
-//             return {
-//                 ...rest,
-//                 capacity: rest.capacity || 0,
-//                 it1Hours: rest.it1Hours || 0,
-//                 it2Hours: rest.it2Hours || 0,
-//                 it3Hours: rest.it3Hours || 0,
-//                 it4Hours: rest.it4Hours || 0,
-//                 it5Hours: rest.it5Hours || 0,
-//                 it6Hours: rest.it6Hours || 0,
-//                 totalHours: rest.totalHours || 0
-//             };
-//         });
-//     }
-
-//     // Generate table
-//     doc.autoTable({
-//         head: [columns.map(col => col.header)],
-//         body: rows.map(row => columns.map(col => row[col.dataKey])),
-//         startY: 30,
-//         headStyles: { fillColor: [41, 128, 185], textColor: 255 },
-//         alternateRowStyles: { fillColor: [240, 240, 240] },
-//         margin: { top: 30 }
-//     });
-
-//     // Save PDF
-//     doc.save(`${filename}.pdf`);
-// }
 function exportToPDF(data, filename, panelType) {
     if (!data || (Array.isArray(data) && data.length === 0)) {
         alert('No data to export');
@@ -911,6 +726,7 @@ function exportToPDF(data, filename, panelType) {
 function updateUI() {
     // Update all tables
     updateHolidayTable();
+    //renderTable();
     updateIterationTable();
     updateLeaveTable();
     
